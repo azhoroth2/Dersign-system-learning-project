@@ -1,0 +1,226 @@
+/* ============================================================
+   DESIGN TOKENS
+   Source: Figma DS — utjKo7bu7ismmgmdVSB1xV
+   Levels: primitives → typography → semantic → component
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. PRIMITIVES — raw values, never use directly in components
+   ------------------------------------------------------------ */
+:root {
+  /* Color — Blue */
+  --primitive-color-blue-50:  #eff6ff;
+  --primitive-color-blue-100: #dbeafe;
+  --primitive-color-blue-200: #bfdbfe;
+  --primitive-color-blue-300: #93c5fd;
+  --primitive-color-blue-400: #60a5fa;
+  --primitive-color-blue-500: #2563eb;
+  --primitive-color-blue-600: #1d4ed8;
+  --primitive-color-blue-700: #1e40af;
+  --primitive-color-blue-800: #1e3a8a;
+  --primitive-color-blue-900: #172554;
+
+  /* Color — Gray */
+  --primitive-color-gray-0:   #ffffff;
+  --primitive-color-gray-50:  #f9fafb;
+  --primitive-color-gray-100: #f3f4f6;
+  --primitive-color-gray-200: #e5e7eb;
+  --primitive-color-gray-300: #d1d5db;
+  --primitive-color-gray-400: #9ca3af;
+  --primitive-color-gray-500: #6b7280;
+  --primitive-color-gray-600: #4b5563;
+  --primitive-color-gray-700: #374151;
+  --primitive-color-gray-800: #1f2937;
+  --primitive-color-gray-900: #111827;
+  --primitive-color-gray-950: #030712;
+
+  /* Color — Accent */
+  --primitive-color-red-500:    #ef4444;
+  --primitive-color-green-500:  #22c55e;
+  --primitive-color-yellow-500: #eab308;
+
+  /* Spacing */
+  --primitive-spacing-1:  4px;
+  --primitive-spacing-2:  8px;
+  --primitive-spacing-3:  12px;
+  --primitive-spacing-4:  16px;
+  --primitive-spacing-5:  20px;
+  --primitive-spacing-6:  24px;
+  --primitive-spacing-8:  32px;
+  --primitive-spacing-10: 40px;
+  --primitive-spacing-12: 48px;
+  --primitive-spacing-16: 64px;
+
+  /* Radius */
+  --primitive-radius-sm:   4px;
+  --primitive-radius-md:   8px;
+  --primitive-radius-lg:   12px;
+  --primitive-radius-xl:   16px;
+  --primitive-radius-full: 9999px;
+}
+
+/* ------------------------------------------------------------
+   2. TYPOGRAPHY — font families, scale (Large viewport default)
+   ------------------------------------------------------------ */
+:root {
+  /* Font families */
+  --type-font-serif:  Newsreader, serif;
+  --type-font-sans:   Inter, sans-serif;
+  --type-font-code:   "SF Mono", monospace;
+  --type-font-script: "Figma Hand", cursive;
+
+  /* Font sizes — Large */
+  --type-size-100: 14px;
+  --type-size-200: 16px;
+  --type-size-300: 18px;
+  --type-size-400: 24px;
+  --type-size-500: 28px;
+  --type-size-600: 36px;
+  --type-size-700: 48px;
+  --type-size-800: 64px;
+  --type-size-900: 80px;
+
+  /* Line heights — Large */
+  --type-lh-100: 16px;
+  --type-lh-200: 20px;
+  --type-lh-300: 24px;
+  --type-lh-400: 28px;
+  --type-lh-500: 34px;
+  --type-lh-600: 48px;
+  --type-lh-700: 56px;
+  --type-lh-800: 64px;
+  --type-lh-900: 96px;
+
+  /* Font weights */
+  --type-weight-100: 100;
+  --type-weight-200: 200;
+  --type-weight-300: 300;
+  --type-weight-400: 400;
+  --type-weight-500: 500;
+  --type-weight-600: 600;
+  --type-weight-700: 700;
+  --type-weight-800: 800;
+  --type-weight-900: 900;
+}
+
+/* Typography — Middle viewport */
+@media (max-width: 1280px) {
+  :root {
+    --type-size-100: 12px;
+    --type-size-200: 14px;
+    --type-size-300: 16px;
+    --type-size-400: 18px;
+    --type-size-500: 24px;
+    --type-size-600: 32px;
+    --type-size-700: 40px;
+    --type-size-800: 48px;
+    --type-size-900: 64px;
+
+    --type-lh-100: 12px;
+    --type-lh-200: 14px;
+    --type-lh-300: 18px;
+    --type-lh-400: 24px;
+    --type-lh-500: 30px;
+    --type-lh-600: 40px;
+    --type-lh-700: 48px;
+    --type-lh-800: 56px;
+    --type-lh-900: 80px;
+  }
+}
+
+/* Typography — Small viewport */
+@media (max-width: 768px) {
+  :root {
+    --type-size-100: 11px;
+    --type-size-200: 13px;
+    --type-size-300: 14px;
+    --type-size-400: 16px;
+    --type-size-500: 20px;
+    --type-size-600: 24px;
+    --type-size-700: 32px;
+    --type-size-800: 40px;
+    --type-size-900: 56px;
+
+    --type-lh-100: 12px;
+    --type-lh-200: 14px;
+    --type-lh-300: 18px;
+    --type-lh-400: 20px;
+    --type-lh-500: 26px;
+    --type-lh-600: 32px;
+    --type-lh-700: 40px;
+    --type-lh-800: 48px;
+    --type-lh-900: 64px;
+  }
+}
+
+/* ------------------------------------------------------------
+   3. SEMANTIC — contextual, theme-aware, reference primitives
+   ------------------------------------------------------------ */
+
+/* Light theme (default) */
+:root,
+[data-theme="light"] {
+  --color-bg-primary:          var(--primitive-color-gray-0);
+  --color-bg-secondary:        var(--primitive-color-gray-50);
+  --color-bg-tertiary:         var(--primitive-color-gray-100);
+  --color-bg-inverse:          var(--primitive-color-gray-900);
+
+  --color-text-primary:        var(--primitive-color-gray-900);
+  --color-text-secondary:      var(--primitive-color-gray-500);
+  --color-text-disabled:       var(--primitive-color-gray-300);
+  --color-text-inverse:        var(--primitive-color-gray-0);
+
+  --color-interactive-primary: var(--primitive-color-blue-500);
+  --color-interactive-hover:   var(--primitive-color-blue-600);
+
+  --color-error:               var(--primitive-color-red-500);
+  --color-success:             var(--primitive-color-green-500);
+  --color-warning:             var(--primitive-color-yellow-500);
+
+  --color-border-default:      var(--primitive-color-gray-200);
+  --color-border-strong:       var(--primitive-color-gray-400);
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+  --color-bg-primary:          var(--primitive-color-gray-950);
+  --color-bg-secondary:        var(--primitive-color-gray-900);
+  --color-bg-tertiary:         var(--primitive-color-gray-800);
+  --color-bg-inverse:          var(--primitive-color-gray-0);
+
+  --color-text-primary:        var(--primitive-color-gray-50);
+  --color-text-secondary:      var(--primitive-color-gray-400);
+  --color-text-disabled:       var(--primitive-color-gray-600);
+  --color-text-inverse:        var(--primitive-color-gray-900);
+
+  --color-interactive-primary: var(--primitive-color-blue-400);
+  --color-interactive-hover:   var(--primitive-color-blue-300);
+
+  --color-error:               var(--primitive-color-red-500);
+  --color-success:             var(--primitive-color-green-500);
+  --color-warning:             var(--primitive-color-yellow-500);
+
+  --color-border-default:      var(--primitive-color-gray-700);
+  --color-border-strong:       var(--primitive-color-gray-500);
+}
+
+/* ------------------------------------------------------------
+   4. COMPONENT TOKENS — reference semantic layer only
+   ------------------------------------------------------------ */
+:root {
+  /* Button */
+  --button-bg-default: var(--color-interactive-primary);
+  --button-bg-hover:   var(--color-interactive-hover);
+  --button-text:       var(--color-text-inverse);
+
+  /* Input */
+  --input-bg:             var(--color-bg-primary);
+  --input-border-default: var(--color-border-default);
+  --input-border-error:   var(--color-error);
+  --input-text:           var(--color-text-primary);
+  --input-placeholder:    var(--color-text-secondary);
+
+  /* Card */
+  --card-bg:     var(--color-bg-primary);
+  --card-border: var(--color-border-default);
+}
